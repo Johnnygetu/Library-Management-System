@@ -1,0 +1,155 @@
+﻿@{
+    var role = ViewData["role"]?.ToString()?.ToLower();
+    var adminPath = "";
+    var librarianPath = "";
+
+    var user = Context.User;
+    var isAdmin = user.IsInRole("Admin");
+    var isLibrarian = user.IsInRole("Librarian");
+}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <title>Library Management System</title>
+</head>
+<style>
+    body {
+        width: 100vw;
+        height: 100vh;
+        background: #f8f9fa;
+        overflow-x: hidden;
+    }
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 220px;
+        background: #BA2D08;
+        color: #fff;
+        z-index: 1040;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        padding-top: 2rem;
+        box-shadow: 2px 0 8px rgba(0,0,0,0.04);
+    }
+    .sidebar .nav-link, .sidebar .navbar-brand {
+        color: #fff;
+        font-weight: 500;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        width: 100%;
+        border-radius: 0 2rem 2rem 0;
+        transition: background 0.2s, color 0.2s;
+    }
+    .sidebar .nav-link.active, .sidebar .nav-link:hover {
+        background: #fff;
+        color: #BA2D08;
+    }
+    .sidebar .nav-link i {
+        margin-right: 0.7rem;
+    }
+    .main-content {
+        margin-left: 220px;
+        padding: 2.5rem 2rem 2rem 2rem;
+        min-height: 100vh;
+        background: #f8f9fa;
+        transition: margin-left 0.2s;
+    }
+    .navbar {
+        z-index: 1050;
+    }
+    .bg-red {
+        background-color: #BA2D08 !important;
+    }
+    .text-green {
+        color: #113c27 !important;
+    }
+    .premium-card {
+        border-radius: 1rem;
+        box-shadow: 0 2px 16px rgba(186,45,8,0.08);
+        border: none;
+    }
+    .premium-btn {
+        border-radius: 2rem;
+        font-weight: 500;
+        padding: 0.5rem 2rem;
+    }
+    .premium-table th, .premium-table td {
+        vertical-align: middle;
+    }
+    .premium-table thead {
+        background: #113c27;
+        color: #fff;
+    }
+    .premium-table tbody tr:hover {
+        background: #ffe5e0;
+    }
+    @@media (max-width: 991.98px) {
+        .sidebar {
+            width: 60px;
+            padding-top: 70px;
+            align-items: center;
+        }
+        .sidebar .nav-link, .sidebar .navbar-brand {
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 0.5rem 0;
+            margin-bottom: 0.5rem;
+        }
+        .main-content {
+            margin-left: 60px;
+            padding: 1rem;
+        }
+    }
+</style>
+<body>
+    <nav class="sidebar d-flex flex-column pt-4">
+        <a class="navbar-brand ms-3 mb-4 fs-4 fw-bold d-none d-lg-block" href="/"> <i class="bi bi-book-half me-2"></i>Book Nest</a>
+        <ul class="nav flex-column w-100">
+            @if(isAdmin){
+            <li class="nav-item">
+                <a class="nav-link @(Context.Request.Path == "/" ? "active" : "")" href="/"><i class="bi bi-speedometer2"></i>Dashboard</a>
+            </li>
+
+            }
+            <li class="nav-item">
+                <a class="nav-link @(Context.Request.Path.StartsWithSegments("/books") ? "active" : "")" href="/books"><i class="bi bi-book"></i>Books</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link @(Context.Request.Path.StartsWithSegments("/members") ? "active" : "")" href="/members"><i class="bi bi-people"></i>Members</a>
+            </li>
+            @if (isAdmin)
+            {
+                <li class="nav-item">
+                    <a class="nav-link @(Context.Request.Path.StartsWithSegments("/librarians") ? "active" : "")" href="/librarians"><i class="bi bi-person-badge"></i>Librarians</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(Context.Request.Path.StartsWithSegments("/admin/statistics") ? "active" : "")" href="/admin/statistics"><i class="bi bi-graph-up"></i>Statistics</a>
+                </li>
+            }
+            <li class="nav-item mt-4">
+                <a class="nav-link" href="/auth/logout"><i class="bi bi-box-arrow-right"></i>Logout</a>
+            </li>
+        </ul>
+    </nav>
+    <div class="main-content">
+        @RenderBody()
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+            crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.20.0/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

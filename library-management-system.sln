@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+<<<<<<< HEAD
+VisualStudioVersion = 17.14.36221.1 d17.14
+=======
+VisualStudioVersion = 17.14.36301.6 d17.14
+>>>>>>> cae4a1a4954f94a2d1262faced2281eef5aab1c9
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "library-management-system", "library-management-system.csproj", "{17BCBDE3-13AF-2075-15F1-99D88ADCE058}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{17BCBDE3-13AF-2075-15F1-99D88ADCE058}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{17BCBDE3-13AF-2075-15F1-99D88ADCE058}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{17BCBDE3-13AF-2075-15F1-99D88ADCE058}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{17BCBDE3-13AF-2075-15F1-99D88ADCE058}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+<<<<<<< HEAD
+		SolutionGuid = {2BB576A8-051A-4553-99FE-816355767B4C}
+=======
+		SolutionGuid = {39793E1B-FC2B-4D24-9F75-86AA48AB7591}
+>>>>>>> cae4a1a4954f94a2d1262faced2281eef5aab1c9
+	EndGlobalSection
+EndGlobal

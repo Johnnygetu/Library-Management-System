@@ -1,0 +1,107 @@
+﻿@* @using library_management_system.Models.Members;
+@using library_management_system.Models.Books; *@
+@using library_management_system.Models;
+
+@{
+    
+    var title = ViewData["page_title"]?.ToString()?.ToLower();
+    @model CombinedViewModel
+
+}
+
+<div class="card premium-card shadow-sm mb-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table premium-table table-hover mb-0">
+                <thead>
+                    @if (Model.members is not null)
+                    {
+                        <th>Id</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone Number</th>
+                    }
+                    else
+                    {
+                        <th>Id</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Genre</th>
+                        <th>Pages</th>
+                        <th>Availability</th>
+                    }
+                </thead>
+                <tbody class="table-group-divider table-body">
+                    @await Html.PartialAsync("_TableContent",Model)
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@if(Model.members is not null)
+{
+    <script>
+        var filter="name";
+        var search= "all";
+        const dropdownItems= document.querySelectorAll(".dropdown-menu .dropdown-item");
+        dropdownItems.forEach(items=>{
+            items.addEventListener("click",(event)=>{
+                filter= event.target.getAttribute("data-value");
+                if(!filter)
+                {
+                    filter="name";
+                }
+                const dropdown_btn= document.querySelector(".dropdown-toggle");
+                dropdown_btn.textContent= "Filter-by: "+ filter;
+            });
+        });
+        document.querySelector("#search-btn").addEventListener("click", async ()=>{
+             search= document.querySelector("#search-input").value;
+             if(!search)
+             {
+                 search="all";
+             }
+             const response = await fetch(`/members/search?search=${search}&filter=${filter}`);
+             const data = await response.text();
+
+             const tableBody= document.querySelector(".table-body");
+             tableBody.innerHTML=data;
+             console.log("finished");
+
+        });
+    </script>
+}
+else
+{
+    <script>
+        var filter="name";
+        var search= "all";
+        const dropdownItems= document.querySelectorAll(".dropdown-menu .dropdown-item");
+        dropdownItems.forEach(items=>{
+            items.addEventListener("click",(event)=>{
+                filter= event.target.getAttribute("data-value");
+                if(!filter)
+                {
+                    filter="name";
+                }
+                const dropdown_btn= document.querySelector(".dropdown-toggle");
+                dropdown_btn.textContent= "Filter-by: "+ filter;
+            });
+        });
+        document.querySelector("#search-btn").addEventListener("click", async ()=>{
+             search= document.querySelector("#search-input").value;
+             if(!search)
+             {
+                 search="all";
+             }
+             const response = await fetch(`/books/search?search=${search}&filter=${filter}`);
+             const data = await response.text();
+
+             const tableBody= document.querySelector(".table-body");
+             tableBody.innerHTML=data;
+             console.log("finished");
+
+        });
+    </script>
+}

@@ -1,0 +1,13 @@
+﻿@model CombinedViewModel
+
+<div class="confirmation-container">
+          <div class="confirmation-inner">
+            <h3>Are you sure you want to rent the book "@Model.books[0].Name" to the member "@Model.members[0].Name"?</h3>
+            <div class="btns-container">
+               <form method="post" action="/books/rent/@Model.books[0].Id/@Model.members[0].Id">
+              <button class="btn btn-success confirm-rent" type="submit">Yes</button>
+              <button class="btn btn-danger cancel-rent" type="button">No</button>
+              </form>
+            </div>
+          </div>
+</div>

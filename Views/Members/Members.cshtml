@@ -1,0 +1,6 @@
+﻿@using library_management_system.Models
+@model CombinedViewModel
+
+@await Html.PartialAsync("_Header")
+<div class="mb-4"></div>
+@await Html.PartialAsync("_Table",Model)

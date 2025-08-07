@@ -1,0 +1,41 @@
+﻿@using library_management_system.Models.Members;
+@using library_management_system.Models;
+
+@model CombinedViewModel
+@{
+    var title = ViewData["page_title"]?.ToString()?.ToLower();
+}
+@if (Model.books is not null)
+{
+    @foreach (var item in Model.books)
+    {
+        bool available = item.rentedby is null ? true : false;
+        string availability = available ? "Available" : "Not Available";
+         <tr>
+            
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.Author</td>
+                <td>@item.Genre</td>
+                <td>@item.Pages</td>
+                <td>@availability</td>
+            <td> <a class="link link-danger" href="/books/detail/@item.Id">Book Details</a></td>
+            
+         </tr>
+    }
+}
+else
+{
+    @foreach (var item in Model.members)
+    {
+        <tr>
+            <td>@item.Id</td>
+            <td>@item.Name</td>
+            <td>@item.Email</td>
+            <td>@item.PhoneNumber</td>
+            <td> <a class="link link-danger" href="/members/detail/@item.Id">Member Details</a></td>
+        </tr>
+    }
+}
+
+

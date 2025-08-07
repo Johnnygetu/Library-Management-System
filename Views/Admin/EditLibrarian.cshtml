@@ -1,0 +1,115 @@
+@using library_management_system.Models.Members
+@model Member
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 col-lg-6">
+        <div class="card premium-card shadow-sm">
+            <div class="card-header bg-red text-white text-center">
+                <h3 class="mb-0">Edit Librarian</h3>
+            </div>
+            <div class="card-body p-4">
+                @if (Model != null)
+                {
+                    <form asp-action="EditLibrarian" method="post">
+                        <input type="hidden" name="Id" value="@Model.Id" />
+                        <input type="hidden" name="Role" value="@Model.Role" />
+                        <div class="mb-3">
+                            <label for="Name" class="form-label text-green fw-bold">Full Name</label>
+                            <input type="text" class="form-control" id="Name" name="Name" value="@Model.Name" required placeholder="Enter full name" minlength="2">
+                            <div class="form-text">Minimum 2 characters required</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="Email" class="form-label text-green fw-bold">Email Address</label>
+                            <input type="email" class="form-control" id="Email" name="Email" value="@Model.Email" required placeholder="Enter email address">
+                            <div class="form-text">Must be a valid email format</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="PhoneNumber" class="form-label text-green fw-bold">Phone Number</label>
+                            <input type="tel" class="form-control" id="PhoneNumber" name="PhoneNumber" value="@Model.PhoneNumber" required placeholder="Enter phone number">
+                            <div class="form-text">Enter a valid phone number</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="NewPassword" class="form-label text-green fw-bold">New Password (Optional)</label>
+                            <input type="password" class="form-control" id="NewPassword" name="NewPassword" placeholder="Leave blank to keep current password" minlength="6">
+                            <div class="form-text">Minimum 6 characters if changing password</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="ConfirmPassword" class="form-label text-green fw-bold">Confirm New Password</label>
+                            <input type="password" class="form-control" id="ConfirmPassword" name="ConfirmPassword" placeholder="Confirm new password">
+                            <div class="form-text">Must match the new password above</div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning btn-lg premium-btn">
+                                <i class="bi bi-check-circle me-2"></i>Update Librarian
+                            </button>
+                            <a href="/librarians/detail/@Model.Id" class="btn btn-outline-secondary premium-btn">
+                                <i class="bi bi-arrow-left me-2"></i>Cancel
+                            </a>
+                        </div>
+                    </form>
+                }
+                else
+                {
+                    <div class="text-center">
+                        <div class="text-muted mb-3">
+                            <i class="bi bi-exclamation-triangle fs-1"></i>
+                        </div>
+                        <h5 class="text-muted">Librarian not found</h5>
+                        <p class="text-muted">The requested librarian could not be found.</p>
+                        <a href="/librarians" class="btn btn-outline-secondary premium-btn">
+                            <i class="bi bi-arrow-left me-2"></i>Back to Librarians
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    // Password confirmation validation
+    document.getElementById('NewPassword').addEventListener('input', function() {
+        const confirmPassword = document.getElementById('ConfirmPassword');
+        if (this.value && confirmPassword.value) {
+            if (this.value !== confirmPassword.value) {
+                confirmPassword.setCustomValidity('Passwords do not match');
+            } else {
+                confirmPassword.setCustomValidity('');
+            }
+        } else if (!this.value) {
+            // If new password is empty, clear confirmation validation
+            confirmPassword.setCustomValidity('');
+        }
+    });
+
+    document.getElementById('ConfirmPassword').addEventListener('input', function() {
+        const newPassword = document.getElementById('NewPassword').value;
+        if (newPassword && this.value) {
+            if (newPassword !== this.value) {
+                this.setCustomValidity('Passwords do not match');
+            } else {
+                this.setCustomValidity('');
+            }
+        } else if (!newPassword) {
+            // If new password is empty, clear validation
+            this.setCustomValidity('');
+        }
+    });
+
+    // Form validation
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const newPassword = document.getElementById('NewPassword').value;
+        const confirmPassword = document.getElementById('ConfirmPassword').value;
+        
+        if (newPassword && !confirmPassword) {
+            e.preventDefault();
+            alert('Please confirm your new password');
+            return false;
+        }
+        
+        if (newPassword && confirmPassword && newPassword !== confirmPassword) {
+            e.preventDefault();
+            alert('Passwords do not match');
+            return false;
+        }
+    });
+</script> 

@@ -1,0 +1,39 @@
+@using library_management_system.Models
+@model CombinedViewModel
+
+@if (Model?.members != null)
+{
+    @foreach (var librarian in Model.members.Where(m => m.Role?.ToLower() == "librarian"))
+    {
+        <tr>
+            <td>@librarian.Id</td>
+            <td>@librarian.Name</td>
+            <td>@librarian.Email</td>
+            <td>@librarian.PhoneNumber</td>
+            <td>
+                <span class="badge bg-primary">@librarian.Role</span>
+            </td>
+            <td>
+                <div class="btn-group" role="group">
+                                            <a href="/librarians/detail/@librarian.Id" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-eye"></i>
+                    </a>
+                                                    <a href="/librarians/edit/@librarian.Id" class="btn btn-sm btn-outline-warning">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                                    <form method="post" action="/librarians/delete/@librarian.Id" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this librarian?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                </div>
+            </td>
+        </tr>
+    }
+}
+else
+{
+    <tr>
+        <td colspan="6" class="text-center text-muted">No librarians found</td>
+    </tr>
+} 

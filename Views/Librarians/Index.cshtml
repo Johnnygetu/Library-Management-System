@@ -1,0 +1,125 @@
+@using library_management_system.Models
+@model CombinedViewModel
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-2"></i>@TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="top h-35 d-flex flex-column">
+    <div class="header h-50 pt-2 d-flex gap-5 justify-content-center">
+        <h1 class="text-green display-4 fw-bold ms-5">Librarians</h1>
+        <div class="search align-self-end gap-3 d-flex w-50 justify-self-center">
+            <input id="search-input" class="form-control" type="text" placeholder="Search librarians...">
+            <button id="search-btn" class="btn btn-danger text-white">Search</button>
+        </div>
+        <a href="/librarians/add">
+            <button class="btn btn-danger align-self-start mt-4">
+                <i class="bi bi-person-plus me-2"></i>+ Add Librarian
+            </button>
+        </a>
+    </div>
+    <div class="filter-component w-100 h-35 d-flex align-items-center justify-content-center">
+        <div class="dropdown">
+            <button class="btn btn-outline-danger dropdown-toggle" data-bs-toggle="dropdown">Filter by</button>
+            <ul class="dropdown-menu">
+                <li class="dropdown-item btn" data-value="name">Name</li>
+                <li class="dropdown-item btn" data-value="email">Email</li>
+                <li class="dropdown-item btn" data-value="phone">Phone</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="content h-75">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone Number</th>
+                <th>Role</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody class="table-group-divider table-body">
+            @if (Model?.members != null)
+            {
+                @foreach (var librarian in Model.members)
+                {
+                    <tr>
+                        <td>@librarian.Id</td>
+                        <td>@librarian.Name</td>
+                        <td>@librarian.Email</td>
+                        <td>@librarian.PhoneNumber</td>
+                        <td>
+                            <span class="badge bg-primary">@librarian.Role</span>
+                        </td>
+                        <td>
+                            @* <div class="btn-group" role="group">
+                                <a href="/librarians/detail/@librarian.Id" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="/librarians/edit/@librarian.Id" class="btn btn-sm btn-outline-warning">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <form method="post" action="/librarians/delete/@librarian.Id" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this librarian?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div> *@
+                            <a href="/librarians/detail/@librarian.Id" class="btn btn-primary">Detail</a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    var filter = "name";
+    var search = "all";
+    
+    const dropdownItems = document.querySelectorAll(".dropdown-menu .dropdown-item");
+    dropdownItems.forEach(items => {
+        items.addEventListener("click", (event) => {
+            filter = event.target.getAttribute("data-value");
+            if (!filter) {
+                filter = "name";
+            }
+            const dropdown_btn = document.querySelector(".dropdown-toggle");
+            dropdown_btn.textContent = "Filter-by: " + filter;
+        });
+    });
+    
+    document.querySelector("#search-btn").addEventListener("click", async () => {
+        search = document.querySelector("#search-input").value;
+        if (!search) {
+            search = "all";
+        }
+        const response = await fetch(`/librarian/search?searchTerm=${search}&filterBy=${filter}`);
+        const data = await response.text();
+        
+        const tableBody = document.querySelector(".table-body");
+        tableBody.innerHTML = data;
+    });
+    
+
+</script>
+
+<!-- Bootstrap Icons CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"> 

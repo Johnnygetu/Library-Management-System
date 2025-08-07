@@ -1,0 +1,57 @@
+﻿@using library_management_system.Models.Members;
+@{
+    var action = ViewData["action"]?.ToString()?.ToLower();
+    if (action is not null && action.Equals("detail"))
+    {
+        @model Member
+    }
+}
+
+@if (action is not null && action.Equals("add"))
+{
+    <form class="form mt-5 align-self-center w-100" action="/members/new" method="post">
+        <input type="number" hidden value="-1" name="Id" />
+        <input type="text" hidden value="Member" name="Role" />
+        <div class="form-floating w-50 mb-2">
+            <input class="form-control form-control-sm shadow" id="member-name" type="text" placeholder="Name" name="Name">
+            <label class="label" for="member-name"> Name </label>
+        </div>
+        <div class="form-floating w-50 mb-2">
+            <input class="form-control form-control-sm shadow" id="member-email" type="email" placeholder="email" name="Email">
+            <label class="label" for="member-email">email</label>
+        </div>
+        <div class="form-floating w-50 mb-2">
+            <input class="form-control form-control-sm shadow" id="member-phone" type="text" placeholder="phone no" name="PhoneNumber">
+            <label class="label" for="member-phone">Phone Number</label>
+        </div>
+        
+        <input class="btn btn-danger mt-3" type="submit" value="Add Member">
+    </form>
+}
+
+else if (action is not null && action.Equals("detail"))
+{
+    <form class="form mt-5 align-self-center w-100">
+        <input type="text" hidden value="@Model.Role" name="Role" />
+        <div class="form-floating w-100 mb-2">
+            <input class="form-control form-control-sm shadow" type="number" readonly value="@Model.Id" name="Id" />
+            <label class="label" for="member-name">Id</label>
+        </div>
+        <div class="form-floating w-100 mb-2">
+            <input class="form-control form-control-sm shadow" id="member-name" type="text" placeholder="Name" name="Name" value="@Model.Name">
+            <label class="label" for="member-name">Name</label>
+        </div>
+        <div class="form-floating w-100 mb-2">
+            <input class="form-control form-control-sm shadow" id="member-email" type="email" placeholder="email" name="Email" value="@Model.Email">
+            <label class="label" for="member-email">Email</label>
+        </div>
+        <div class="form-floating w-100 mb-2">
+            <input class="form-control form-control-sm shadow" id="member-phone" type="text" placeholder="phone no" name="PhoneNumber" value="@Model.PhoneNumber">
+            <label class="label" for="member-phone">Phone Number</label>
+        </div>
+        
+        <input class="btn btn-danger mt-3" formaction="/members/delete/@Model.Id" formmethod="post" type="submit" value="Delete member">
+        <input class="btn btn-success mt-3" formaction="/members/edit" formmethod="post" type="submit" value="Update member">
+    </form>
+
+}

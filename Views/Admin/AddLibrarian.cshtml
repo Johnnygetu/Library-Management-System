@@ -1,0 +1,73 @@
+@using library_management_system.Models.Members
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 col-lg-6">
+        <div class="card premium-card shadow-sm">
+            <div class="card-header bg-red text-white text-center">
+                <h3 class="mb-0">Add New Librarian</h3>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="AddLibrarian" method="post">
+                    <div class="mb-3">
+                        <label for="Name" class="form-label text-green fw-bold">Full Name</label>
+                        <input type="text" class="form-control" id="Name" name="Name" required placeholder="Enter full name" minlength="2">
+                        <div class="form-text">Minimum 2 characters required</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="Email" class="form-label text-green fw-bold">Email Address</label>
+                        <input type="email" class="form-control" id="Email" name="Email" required placeholder="Enter email address">
+                        <div class="form-text">Must be a valid email format</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="PhoneNumber" class="form-label text-green fw-bold">Phone Number</label>
+                        <input type="tel" class="form-control" id="PhoneNumber" name="PhoneNumber" required placeholder="Enter phone number">
+                        <div class="form-text">Enter a valid phone number</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="Password" class="form-label text-green fw-bold">Password</label>
+                        <input type="password" class="form-control" id="Password" name="Password" required placeholder="Enter password" minlength="6">
+                        <div class="form-text">Minimum 6 characters required</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="ConfirmPassword" class="form-label text-green fw-bold">Confirm Password</label>
+                        <input type="password" class="form-control" id="ConfirmPassword" name="ConfirmPassword" required placeholder="Confirm password">
+                        <div class="form-text">Must match the password above</div>
+                    </div>
+                    <input type="hidden" name="Role" value="Librarian">
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger btn-lg premium-btn">
+                            <i class="bi bi-person-plus me-2"></i>Add Librarian
+                        </button>
+                        <a href="/admin/librarians" class="btn btn-outline-secondary premium-btn">
+                            <i class="bi bi-arrow-left me-2"></i>Back to Librarians
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    // Password confirmation validation
+    document.getElementById('ConfirmPassword').addEventListener('input', function() {
+        const password = document.getElementById('Password').value;
+        const confirmPassword = this.value;
+        
+        if (password !== confirmPassword) {
+            this.setCustomValidity('Passwords do not match');
+        } else {
+            this.setCustomValidity('');
+        }
+    });
+
+    document.getElementById('Password').addEventListener('input', function() {
+        const confirmPassword = document.getElementById('ConfirmPassword');
+        if (confirmPassword.value) {
+            if (this.value !== confirmPassword.value) {
+                confirmPassword.setCustomValidity('Passwords do not match');
+            } else {
+                confirmPassword.setCustomValidity('');
+            }
+        }
+    });
+</script> 
